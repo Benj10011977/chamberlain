@@ -147,6 +147,11 @@
     .galerie img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
     .galerie span { display: block; padding: .35rem .5rem; font-family: var(--mono); font-size: .6rem; color: var(--gris); line-height: 1.4; }
     @media (max-width: 700px) { .galerie { grid-template-columns: repeat(2, 1fr); } }
+    .medias { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin-top: .6rem; align-items: start; }
+    .medias figure { background: var(--bg3); border: 1px solid var(--bord); border-radius: 6px; overflow: hidden; }
+    .medias video, .medias img { display: block; width: 100%; aspect-ratio: 9 / 14; object-fit: cover; background: #000; }
+    .medias figcaption { padding: .35rem .5rem; font-family: var(--mono); font-size: .6rem; color: var(--gris); line-height: 1.4; }
+    @media (max-width: 700px) { .medias { grid-template-columns: 1fr 1fr; } .medias figure:first-child { grid-column: 1 / -1; } }
 
     footer { background: var(--bg2); border-top: 1px solid var(--bord); padding: 1.2rem 2rem; text-align: center; font-family: var(--mono); font-size: .68rem; color: var(--gris); position: relative; z-index: 1; }
     footer em { color: var(--vert); font-style: normal; }
@@ -496,6 +501,49 @@
       <div class="doc-liens">
         <a href="doc-technique-portfolio.pdf" target="_blank">Voir le PDF →</a>
         <a href="doc-technique-portfolio.odt" download>Original .odt</a>
+      </div>
+    </div>
+
+    <h2>Projet personnel</h2>
+
+    <div class="carte">
+      <h3>BDC-1 — robot bipède sur Raspberry Pi</h3>
+      <div class="dates">Projet personnel · En cours · Électronique, réseau et impression 3D</div>
+
+      <p>Conception et assemblage d'un robot bipède, mené sur mon temps libre. Toute l'électronique fonctionne : <strong>gyroscope, moteurs, « cerveau », yeux et LED</strong>. Le robot est maintenant en <strong>phase d'apprentissage de la marche</strong>.</p>
+
+      <h4>// Matériel</h4>
+      <ul>
+        <li>Un <strong>Raspberry Pi</strong> comme cerveau du robot</li>
+        <li>Un <strong>gyroscope</strong> pour l'équilibre, des servomoteurs pour les jambes et la tête, des yeux et des LED</li>
+        <li><strong>Toutes les pièces imprimées en 3D</strong> par mes soins, à partir de modèles trouvés sur MakerWorld (Bambu Lab), dont certains modifiés pour personnaliser le robot</li>
+      </ul>
+
+      <h4>// La partie réseau</h4>
+      <ul>
+        <li>Le robot connaît <strong>deux réseaux Wi-Fi</strong> : s'il ne trouve pas le premier, il bascule automatiquement sur ma box. C'est le principe de la <strong>redondance</strong> : une solution de secours prend le relais quand la connexion principale manque.</li>
+        <li>Pour l'utiliser partout, j'ai configuré un <strong>nano-routeur en « clone » de ma box</strong> (même nom de réseau, même mot de passe). Il passe par le <strong>partage de connexion de mon téléphone</strong> : le robot croit être à la maison et se connecte où que je sois, sans aucune modification de sa configuration.</li>
+      </ul>
+
+      <h4>// Difficultés rencontrées</h4>
+      <ul>
+        <li><strong>Le code</strong> : n'étant pas programmeur, j'ai développé les scripts <strong>avec l'aide d'une IA</strong>. Le plus dur était de bien formuler ce que je voulais, puis de lire et comprendre les scripts obtenus pour savoir ce qu'ils faisaient faire au robot.</li>
+        <li><strong>L'électronique</strong> : des problèmes d'alimentation, comme des <strong>chutes de tension</strong>, ont dû être diagnostiqués et corrigés.</li>
+      </ul>
+
+      <div class="tags">
+        <span class="tag">Raspberry Pi</span>
+        <span class="tag">Wi-Fi · redondance</span>
+        <span class="tag">Partage de connexion</span>
+        <span class="tag tag-bleu">Gyroscope · servomoteurs</span>
+        <span class="tag tag-orange">Impression 3D</span>
+      </div>
+
+      <h4>// En images</h4>
+      <div class="medias">
+        <figure><video src="bdc-1/bdc-1-demo.mp4" poster="bdc-1/bdc-1-demo-poster.jpg" controls muted loop playsinline preload="none"></video><figcaption>Démo : tête et yeux</figcaption></figure>
+        <figure><a href="bdc-1/bdc-1-atelier.jpg" target="_blank"><img src="bdc-1/bdc-1-atelier.jpg" alt="Le robot BDC-1 dans l'atelier, à côté d'un R2-D2" loading="lazy" /></a><figcaption>BDC-1 à l'atelier</figcaption></figure>
+        <figure><a href="bdc-1/bdc-1-electronique.jpg" target="_blank"><img src="bdc-1/bdc-1-electronique.jpg" alt="Câblage et électronique dans le torse du robot" loading="lazy" /></a><figcaption>Câblage et alimentation</figcaption></figure>
       </div>
     </div>
 
