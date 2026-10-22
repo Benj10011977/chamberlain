@@ -135,6 +135,19 @@
     .doc-liens a { font-family: var(--mono); font-size: .68rem; padding: .25rem .7rem; border-radius: 4px; border: 1px solid rgba(0,255,136,.35); }
     .doc-liens a:hover { background: rgba(0,255,136,.08); color: var(--vert); }
 
+    /* Projet : schéma et galerie photos */
+    .carte h4 { font-family: var(--mono); font-size: .72rem; color: var(--vert); letter-spacing: .08em; text-transform: uppercase; margin: 1.2rem 0 .4rem; font-weight: 400; }
+    .carte p + p { margin-top: .6rem; }
+    .schema { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: .6rem 0 .2rem; font-family: var(--mono); font-size: .7rem; }
+    .schema span { background: var(--bg3); border: 1px solid var(--bord); border-radius: 4px; padding: .3rem .6rem; color: var(--texte); }
+    .schema b { color: var(--vert); font-weight: 400; }
+    .galerie { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; margin-top: .6rem; }
+    .galerie a { display: block; background: var(--bg3); border: 1px solid var(--bord); border-radius: 6px; overflow: hidden; transition: border-color .2s; }
+    .galerie a:hover { border-color: var(--vert); }
+    .galerie img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+    .galerie span { display: block; padding: .35rem .5rem; font-family: var(--mono); font-size: .6rem; color: var(--gris); line-height: 1.4; }
+    @media (max-width: 700px) { .galerie { grid-template-columns: repeat(2, 1fr); } }
+
     footer { background: var(--bg2); border-top: 1px solid var(--bord); padding: 1.2rem 2rem; text-align: center; font-family: var(--mono); font-size: .68rem; color: var(--gris); position: relative; z-index: 1; }
     footer em { color: var(--vert); font-style: normal; }
 
@@ -353,6 +366,66 @@
       <img src="baie-reseau.jpg" alt="Baie de brassage réseau avec switchs Cisco, panneaux de brassage et fibre optique" loading="lazy" />
       <figcaption><strong>// baie réseau :</strong> brassage, switchs Cisco et liaisons fibre optique — découverte d'une infrastructure réelle en alternance.</figcaption>
     </figure>
+
+    <div class="carte">
+      <h3>Réseau dédié pour un parc de 7 imprimantes 3D</h3>
+      <div class="dates">Alternance · Réseau · Wi-Fi</div>
+
+      <h4>// Contexte</h4>
+      <p>Le lycée dispose de <strong>7 imprimantes 3D Bambu Lab</strong> installées à différents endroits. Avec un compte Bambu Lab, une imprimante enregistrée sur ce compte reste accessible <strong>depuis l'extérieur</strong>, via le cloud du fabricant : n'importe qui pouvait lancer une impression depuis chez lui, ce qui ne devait pas être possible. Utilisateur d'une imprimante Bambu Lab à titre personnel, je connaissais bien ces machines et j'ai pris le projet en charge.</p>
+
+      <h4>// Solution mise en place</h4>
+      <ul>
+        <li>Passage des imprimantes en <strong>mode LAN uniquement</strong> : plus aucune connexion au cloud, pilotage seulement depuis le réseau du lycée</li>
+        <li><strong>3 nano-routeurs TP-Link TL-WR802N</strong> pour les 7 imprimantes, avec un réseau Wi-Fi dédié (FARMIMP3D), tous reliés entre eux par le VLAN</li>
+        <li>Chaque nano-routeur est branché sur un <strong>port dédié d'un switch</strong>, dans un VLAN existant du lycée (par exemple le VLAN élèves)</li>
+        <li><strong>Filtrage MAC</strong> sur les nano-routeurs : seules les adresses MAC des imprimantes sont acceptées</li>
+        <li>Installation de <strong>Bambu Studio</strong> sur les postes pour envoyer les impressions en réseau local</li>
+      </ul>
+
+      <h4>// Plan d'adressage : un micro-réseau dans le sous-réseau</h4>
+      <p>Pour que les imprimantes aient une adresse fixe <strong>dans le VLAN du lycée</strong> sans créer de conflit, nous avons procédé en deux niveaux :</p>
+      <ul>
+        <li><strong>Sur le serveur DHCP du lycée</strong> : une adresse fixe pour le port qui donne accès au nano-routeur, puis une <strong>réservation d'adresse IP pour chaque imprimante</strong>, déclarée avec une <strong>fausse adresse MAC</strong> (…:00:01, …:00:02…). Ces adresses sont ainsi « bloquées » et ne seront jamais distribuées à un autre appareil.</li>
+        <li><strong>Sur chaque nano-routeur</strong>, qui assure son propre service DHCP : déclaration des vraies adresses MAC des imprimantes. Une fois que l'imprimante a récupéré l'adresse prévue sur le serveur DHCP du lycée, cette adresse est <strong>figée</strong> dans le nano-routeur.</li>
+      </ul>
+
+      <div class="schema">
+        <span>Imprimante 3D</span><b>→</b>
+        <span>Nano-routeur · Wi-Fi + filtrage MAC + IP figée</span><b>→</b>
+        <span>Port dédié du switch</span><b>→</b>
+        <span>VLAN du lycée · IP réservée (fausse MAC)</span><b>→</b>
+        <span>Postes · Bambu Studio</span>
+      </div>
+
+      <h4>// Difficultés rencontrées</h4>
+      <p>La principale difficulté a été de faire passer les imprimantes d'un fonctionnement par <strong>réseau externe</strong> (cloud Bambu Lab) à un fonctionnement en <strong>réseau interne</strong>, tout en leur donnant des adresses stables dans un VLAN déjà utilisé par d'autres appareils. La solution des <strong>réservations avec fausses adresses MAC</strong> sur le serveur DHCP, combinée aux adresses figées dans les nano-routeurs, a permis de créer ce micro-réseau sans perturber le reste du VLAN.</p>
+      <p>Test de validation : les imprimantes ont été configurées depuis mon ordinateur. Pourtant, une fois hors du réseau du lycée, il était <strong>impossible d'y accéder</strong> : seul un poste reconnu sur le réseau interne peut lancer une impression.</p>
+
+      <h4>// Résultat</h4>
+      <p>Les impressions ne sont plus possibles depuis l'extérieur. Les professeurs utilisent le parc pour imprimer les <strong>travaux pratiques des élèves</strong> et des <strong>pièces prototypes</strong>.</p>
+
+      <div class="tags">
+        <span class="tag">Point d'accès Wi-Fi</span>
+        <span class="tag">VLAN</span>
+        <span class="tag">Réservation DHCP</span>
+        <span class="tag">Filtrage MAC</span>
+        <span class="tag tag-bleu">TP-Link WR802N</span>
+        <span class="tag tag-orange">Bambu Lab · mode LAN</span>
+      </div>
+
+      <h4>// En images</h4>
+      <div class="galerie">
+        <a href="imprimantes-3d/imprimante-p2s.jpg" target="_blank"><img src="imprimantes-3d/imprimante-p2s.jpg" alt="Imprimante Bambu Lab P2S avec AMS 2 Pro et son nano-routeur" loading="lazy" /><span>Bambu Lab P2S + nano-routeur</span></a>
+        <a href="imprimantes-3d/nano-routeur.jpg" target="_blank"><img src="imprimantes-3d/nano-routeur.jpg" alt="Nano-routeur TP-Link TL-WR802N" loading="lazy" /><span>TP-Link TL-WR802N</span></a>
+        <a href="imprimantes-3d/mode-point-acces.jpg" target="_blank"><img src="imprimantes-3d/mode-point-acces.jpg" alt="Interface du routeur en mode point d'accès" loading="lazy" /><span>Mode point d'accès</span></a>
+        <a href="imprimantes-3d/ssid-farmimp3d.jpg" target="_blank"><img src="imprimantes-3d/ssid-farmimp3d.jpg" alt="Configuration du réseau Wi-Fi FARMIMP3D" loading="lazy" /><span>Wi-Fi dédié FARMIMP3D</span></a>
+        <a href="imprimantes-3d/brassage-switch.jpg" target="_blank"><img src="imprimantes-3d/brassage-switch.jpg" alt="Brassage des points d'accès sur le switch, câbles repérés" loading="lazy" /><span>Brassage sur le switch</span></a>
+        <a href="imprimantes-3d/mode-lan-p2s.jpg" target="_blank"><img src="imprimantes-3d/mode-lan-p2s.jpg" alt="Écran de la P2S en mode LAN uniquement" loading="lazy" /><span>Mode LAN uniquement</span></a>
+        <a href="imprimantes-3d/mode-lan-ip.jpg" target="_blank"><img src="imprimantes-3d/mode-lan-ip.jpg" alt="Imprimante en mode LAN avec son adresse IP réservée" loading="lazy" /><span>IP figée sur le VLAN</span></a>
+        <a href="imprimantes-3d/bambu-studio.jpg" target="_blank"><img src="imprimantes-3d/bambu-studio.jpg" alt="Installation de Bambu Studio sur un poste" loading="lazy" /><span>Installation Bambu Studio</span></a>
+      </div>
+    </div>
 
     <h2>Documentation technique</h2>
 
