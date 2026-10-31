@@ -84,6 +84,9 @@
     .tag { background: rgba(0,255,136,.07); border: 1px solid rgba(0,255,136,.2); color: var(--vert); border-radius: 4px; padding: .18rem .6rem; font-family: var(--mono); font-size: .68rem; }
     .tag-bleu { background: rgba(0,170,255,.07); border-color: rgba(0,170,255,.2); color: var(--bleu); }
     .tag-orange { background: rgba(255,136,0,.07); border-color: rgba(255,136,0,.2); color: var(--orange); }
+    /* Tout ce qui est cliquable (documents, liens) est en bleu */
+    .tag-lien { background: rgba(0,170,255,.07); border-color: rgba(0,170,255,.35); color: var(--bleu); }
+    .tag-lien:hover { background: rgba(0,170,255,.15); color: var(--bleu); }
 
     .stats { display: flex; gap: 3rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--bord); flex-wrap: wrap; }
     .stat-n { font-family: var(--mono); font-size: 2rem; font-weight: 700; color: var(--vert); line-height: 1; }
@@ -101,11 +104,11 @@
     .ico-c { width: 32px; height: 32px; background: var(--bg3); border: 1px solid var(--bord); border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 
     .lien-ext { background: var(--bg2); border: 1px solid var(--bord); border-radius: 8px; padding: 1rem 1.2rem; display: flex; align-items: center; gap: 1rem; margin-bottom: .8rem; color: var(--texte); transition: all .2s; text-decoration: none; }
-    .lien-ext:hover { border-color: var(--vert); transform: translateX(4px); color: var(--texte); }
+    .lien-ext:hover { border-color: var(--bleu); transform: translateX(4px); color: var(--texte); }
     .lien-ext .icone { font-size: 1.4rem; }
     .lien-ext strong { display: block; font-size: .88rem; color: var(--texte); }
     .lien-ext span { font-family: var(--mono); font-size: .72rem; color: var(--gris); }
-    .lien-ext .fl { margin-left: auto; color: var(--vert); font-family: var(--mono); }
+    .lien-ext .fl { margin-left: auto; color: var(--bleu); font-family: var(--mono); }
 
     .form { background: var(--bg2); border: 1px solid var(--bord); border-radius: 8px; padding: 1.5rem; margin-top: 1.5rem; }
     .form label { display: block; font-family: var(--mono); font-size: .68rem; color: var(--gris); letter-spacing: .08em; margin-bottom: .25rem; margin-top: .8rem; }
@@ -132,8 +135,12 @@
     .photo figcaption { padding: .8rem 1.2rem; font-family: var(--mono); font-size: .72rem; color: var(--gris); }
     .photo figcaption strong { color: var(--vert); font-weight: 400; }
     .doc-liens { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .8rem; }
-    .doc-liens a { font-family: var(--mono); font-size: .68rem; padding: .25rem .7rem; border-radius: 4px; border: 1px solid rgba(0,255,136,.35); }
-    .doc-liens a:hover { background: rgba(0,255,136,.08); color: var(--vert); }
+    .doc-liens { align-items: center; }
+    .doc-liens a { font-family: var(--mono); font-size: .68rem; padding: .25rem .7rem; border-radius: 4px; border: 1px solid rgba(0,170,255,.35); color: var(--bleu); }
+    .doc-liens a:hover { background: rgba(0,170,255,.12); color: var(--bleu); }
+    /* Bouton principal "Voir le PDF" bien visible */
+    .doc-liens a:first-child { background: var(--bleu); border-color: var(--bleu); color: #050810; font-weight: 700; font-size: .75rem; padding: .5rem 1.1rem; }
+    .doc-liens a:first-child:hover { background: #33bbff; color: #050810; transform: translateY(-2px); }
 
     /* Projet : schéma et galerie photos */
     .carte h4 { font-family: var(--mono); font-size: .72rem; color: var(--vert); letter-spacing: .08em; text-transform: uppercase; margin: 1.2rem 0 .4rem; font-weight: 400; }
@@ -238,8 +245,8 @@
         <span class="tag">Windows Server</span>
         <span class="tag">Active Directory</span>
         <span class="tag">Switch</span>
-        <span class="tag tag-bleu">macOS</span>
-        <span class="tag tag-bleu">iOS</span>
+        <span class="tag">macOS</span>
+        <span class="tag">iOS</span>
       </div>
     </div>
 
@@ -248,10 +255,10 @@
       <div class="dates">BTS Infographie obtenu</div>
       <p>Création graphique, mise en page et production pour l'impression.</p>
       <div class="tags">
-        <span class="tag tag-orange">Photoshop</span>
-        <span class="tag tag-orange">Illustrator</span>
-        <span class="tag tag-orange">InDesign</span>
-        <span class="tag tag-orange">QuarkXPress</span>
+        <span class="tag">Photoshop</span>
+        <span class="tag">Illustrator</span>
+        <span class="tag">InDesign</span>
+        <span class="tag">QuarkXPress</span>
       </div>
     </div>
 
@@ -265,7 +272,7 @@
       <h3> Patron — Boutique Leonidas Chocolats</h3>
       <div class="dates">Période dédiée · Saint-Nazaire</div>
       <p>Gérant d'une boutique de chocolats belges en franchise. Gestion commerciale, management, stocks et relation client.</p>
-      <div class="tags"><a href="https://www.leonidas.com/fr_fr/boutiques/saint-nazaire/leonidas" target="_blank" class="tag tag-orange">leonidas.com →</a></div>
+      <div class="tags"><a href="https://www.leonidas.com/fr_fr/boutiques/saint-nazaire/leonidas" target="_blank" class="tag tag-lien">leonidas.com →</a></div>
     </div>
 
     <div class="carte">
@@ -275,7 +282,7 @@
       <div class="tags">
         <span class="tag">Hardware</span>
         <span class="tag">Maintenance N2</span>
-        <span class="tag tag-bleu">IBM</span>
+        <span class="tag">IBM</span>
       </div>
     </div>
 
@@ -295,15 +302,15 @@
     <div class="tags">
       <span class="tag">Linux</span>
       <span class="tag">Windows Server</span>
-      <span class="tag tag-bleu">macOS / iOS</span>
+      <span class="tag">macOS / iOS</span>
       <span class="tag">Active Directory</span>
       <span class="tag">Configuration Switch</span>
       <span class="tag">Réseaux IP</span>
       <span class="tag">Maintenance Hardware</span>
-      <span class="tag tag-orange">Photoshop</span>
-      <span class="tag tag-orange">Illustrator</span>
-      <span class="tag tag-orange">InDesign</span>
-      <span class="tag tag-orange">QuarkXPress</span>
+      <span class="tag">Photoshop</span>
+      <span class="tag">Illustrator</span>
+      <span class="tag">InDesign</span>
+      <span class="tag">QuarkXPress</span>
     </div>
   </div>
 </section>
@@ -352,9 +359,7 @@
     <div class="note-h">
       <span></span>
       <div>
-        <strong style="color:var(--texte)">Travailleur en situation de handicap</strong><br />
-        Arthrose à la hanche et suivi psychologique suite à un burn-out (il y a 3 ans et demi).
-        Ces épreuves font partie de mon histoire — elles ont renforcé ma résilience et ma détermination.
+        <strong style="color:var(--texte)">Travailleur reconnu RQTH</strong>
       </div>
     </div>
   </div>
@@ -415,8 +420,8 @@
         <span class="tag">VLAN</span>
         <span class="tag">Réservation DHCP</span>
         <span class="tag">Filtrage MAC</span>
-        <span class="tag tag-bleu">TP-Link WR802N</span>
-        <span class="tag tag-orange">Bambu Lab · mode LAN</span>
+        <span class="tag">TP-Link WR802N</span>
+        <span class="tag">Bambu Lab · mode LAN</span>
       </div>
 
       <h4>// En images</h4>
@@ -432,23 +437,7 @@
       </div>
     </div>
 
-    <h2>Documentation technique</h2>
-
-    <div class="carte">
-      <h3>Configuration d'un switch Cisco 2960</h3>
-      <div class="dates">Travaux pratiques · Réseau</div>
-      <p>Découverte d'un switch combo (ports Ethernet / fibre), remise en configuration usine, connexion console (port COM), commandes de base, création de VLAN et adressage IP.</p>
-      <div class="tags">
-        <span class="tag">Cisco 2960</span>
-        <span class="tag">VLAN</span>
-        <span class="tag">Console</span>
-        <span class="tag tag-bleu">Fibre optique</span>
-      </div>
-      <div class="doc-liens">
-        <a href="configuration-switch-cisco-2960.pdf" target="_blank">Voir le PDF →</a>
-        <a href="configuration-switch-cisco-2960.odt" download>Original .odt</a>
-      </div>
-    </div>
+    <h2>Réalisations</h2>
 
     <div class="carte">
       <h3>Installation des postes diffuseurs PowerPoint</h3>
@@ -458,7 +447,7 @@
         <span class="tag">Windows</span>
         <span class="tag">Domaine</span>
         <span class="tag">Autologon</span>
-        <span class="tag tag-bleu">NAS</span>
+        <span class="tag">NAS</span>
       </div>
       <div class="doc-liens">
         <a href="installation-diffuseurs-powerpoint.pdf" target="_blank">Voir le PDF →</a>
@@ -481,7 +470,7 @@
         <span class="tag">YunoHost</span>
         <span class="tag">Pare-feu</span>
         <span class="tag">Redirection de port</span>
-        <span class="tag tag-orange">WordPress</span>
+        <span class="tag">WordPress</span>
       </div>
       <div class="doc-liens">
         <a href="doc-technique-portfolio.pdf" target="_blank">Voir le PDF →</a>
@@ -504,7 +493,61 @@
       </div>
     </div>
 
-    <h2>Projet personnel</h2>
+    <h2>Projets personnels</h2>
+
+    <div class="carte">
+      <h3>Lab de virtualisation sous Proxmox VE</h3>
+      <div class="dates">Projet personnel · En cours · Virtualisation, serveurs, réseau</div>
+
+      <p>Mise en place, à la maison, d'un serveur physique de virtualisation qui reproduit une <strong>petite infrastructure d'entreprise</strong>. Les machines virtuelles, créées lors des TP au lycée, ont été <strong>migrées</strong> du serveur de l'école vers mon propre serveur pour continuer à travailler dessus.</p>
+
+      <h4>// Matériel</h4>
+      <ul>
+        <li>Serveur <strong>Dell PowerEdge R730</strong> avec <strong>Proxmox VE</strong> (hyperviseur)</li>
+        <li><strong>2 processeurs Intel Xeon</strong> et <strong>32 Go de RAM</strong></li>
+        <li><strong>8 disques de 3 To en RAID 5</strong> : environ 21 To utiles, le serveur continue de fonctionner si un disque tombe en panne</li>
+        <li><strong>Double alimentation</strong> : si l'une tombe en panne, l'autre prend le relais</li>
+        <li>Administration à distance par la carte <strong>iDRAC</strong> de Dell</li>
+      </ul>
+
+      <h4>// Les machines virtuelles</h4>
+      <div class="schema">
+        <span>Windows Server · DHCP, DNS, AD</span>
+        <span>Windows 11 · poste client</span>
+        <span>Linux graphique · poste client</span>
+        <span>Linux · Zabbix (supervision)</span>
+        <span>Linux · YunoHost (serveur web)</span>
+      </div>
+      <p>Toutes les VM sont sur le même réseau que la box. Le serveur YunoHost est détaillé dans sa propre fiche, dans la partie « Réalisations ».</p>
+
+      <h4>// Migration depuis le serveur du lycée</h4>
+      <p>Pour les VM Linux : réinstallation d'une VM neuve, puis récupération de la configuration (dossier <strong>/etc</strong>) de l'ancienne VM. Connecté en <strong>SSH</strong> au serveur du lycée, j'ai envoyé l'archive de configuration sur le service d'échange <strong>transfer.sh</strong> avec la commande <strong>curl</strong>, puis je l'ai récupérée depuis chez moi pour la remettre en place.</p>
+      <p><strong>Avec le recul</strong> : le fichier est resté stocké en clair sur un serveur public, alors qu'un dossier /etc peut contenir des mots de passe. Il aurait été plus sûr de <strong>chiffrer l'archive</strong> avant l'envoi (gpg) ou d'utiliser une liaison chiffrée directe (scp, VPN).</p>
+
+      <h4>// Sauvegardes</h4>
+      <p>Les sauvegardes des VM sont faites sur un <strong>SSD externe</strong>, en dehors du serveur. Le RAID protège contre la panne d'un disque, mais <strong>ce n'est pas une sauvegarde</strong> : il ne protège ni d'une suppression par erreur, ni d'un virus, ni de la perte de plusieurs disques.</p>
+
+      <h4>// Incident résolu</h4>
+      <p>Mot de passe root de Proxmox perdu : accès rétabli en démarrant le serveur en <strong>mode single-user via GRUB</strong>, puis en réinitialisant le mot de passe.</p>
+
+      <h4>// Prochaines étapes</h4>
+      <ul>
+        <li>Configurer <strong>Active Directory</strong> (installé) et intégrer le poste Windows 11 au domaine</li>
+        <li>Mettre en service la <strong>supervision Zabbix</strong> (installée) sur les VM et le serveur</li>
+        <li>Activer le <strong>DHCP</strong> du Windows Server (installé) : il faudra alors couper celui de la box ou isoler les VM sur un réseau interne à Proxmox, pour éviter deux serveurs DHCP sur le même réseau</li>
+      </ul>
+
+      <div class="tags">
+        <span class="tag">Proxmox VE</span>
+        <span class="tag">RAID 5</span>
+        <span class="tag">Windows Server</span>
+        <span class="tag">DHCP · DNS · AD</span>
+        <span class="tag">SSH</span>
+        <span class="tag">Zabbix</span>
+        <span class="tag">Dell R730 · iDRAC</span>
+      </div>
+    </div>
+
 
     <div class="carte">
       <h3>BDC-1 — robot bipède sur Raspberry Pi</h3>
@@ -535,8 +578,8 @@
         <span class="tag">Raspberry Pi</span>
         <span class="tag">Wi-Fi · redondance</span>
         <span class="tag">Partage de connexion</span>
-        <span class="tag tag-bleu">Gyroscope · servomoteurs</span>
-        <span class="tag tag-orange">Impression 3D</span>
+        <span class="tag">Gyroscope · servomoteurs</span>
+        <span class="tag">Impression 3D</span>
       </div>
 
       <h4>// En images</h4>
@@ -564,7 +607,7 @@
     <p class="sous">Ce qui me ressource en dehors du travail</p>
 
     <div class="g3">
-      <div class="bloc"><div class="icone"></div><h3>Arts Martiaux</h3><p>Pratiqué pendant de nombreuses années. Arrêté suite à l'arthrose à la hanche.</p></div>
+      <div class="bloc"><div class="icone"></div><h3>Arts Martiaux</h3><p>Pratiqué pendant de nombreuses années.</p></div>
       <div class="bloc"><div class="icone"></div><h3>Trompette</h3><p>Puissance et précision. Un de mes instruments de prédilection.</p></div>
       <div class="bloc"><div class="icone"></div><h3>Guitare</h3><p>Pour les moments calmes et la détente musicale.</p></div>
       <div class="bloc"><div class="icone"></div><h3>Saxophone</h3><p>Jazz, blues... un instrument très expressif.</p></div>
@@ -575,8 +618,7 @@
     <div style="margin-top:2.5rem;padding:1.5rem;background:var(--bg2);border-left:3px solid var(--vert);border-radius:0 8px 8px 0">
       <p style="font-family:var(--mono);font-size:.82rem;color:var(--gris);line-height:1.9;margin:0">
         <span style="color:var(--vert)">// note :</span><br />
-        "Musicien de 4 instruments, ancien pratiquant d'arts martiaux, technicien IBM, chocolatier, patissier...
-        La curiosite n'a pas d'age. A 50 ans, je recommence pour la 7e fois - et c'est la meilleure decision de ma vie."
+        "La curiosité n'a pas d'âge. À 50 ans, je recommence pour la 7e fois — et c'est la meilleure décision de ma vie."
       </p>
     </div>
   </div>
