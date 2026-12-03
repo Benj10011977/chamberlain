@@ -356,6 +356,59 @@
       <div class="tl-item"><div class="tl-annee">1994 – 2000</div><div class="tl-titre"> Pâtissier</div><div class="tl-lieu">Artisanat alimentaire</div></div>
     </div>
 
+    <h2 id="bilan">Bilan de ma première année</h2>
+
+    <div class="carte">
+      <h3>Une étape déterminante</h3>
+      <div class="dates">BTS SIO SISR · 1re année · Alternance</div>
+      <p>Cette première année de BTS SIO option SISR au sein de la Cité Scolaire de Saint-Nazaire a été une étape déterminante de ma reconversion professionnelle. Reprendre les études et s'adapter au rythme exigeant de l'alternance (15 jours en centre de formation / 15 jours en entreprise) a représenté un défi quotidien, tant sur le plan intellectuel que psychologique.</p>
+      <p style="margin-top:.6rem">Malgré les appréhensions initiales liées à mon âge, au changement de rythme et à mes difficultés personnelles (notamment la dyslexie et l'expression écrite), cette année m'a prouvé que j'étais capable de réapprendre à apprendre. Ma moyenne témoigne d'un travail régulier et d'une progression constante, dont je suis particulièrement fier.</p>
+    </div>
+
+    <div class="carte">
+      <h3>Compétences transversales</h3>
+      <div class="dates">Méthode · Organisation · Travail en équipe</div>
+      <p>Cette expérience m'a appris à mieux organiser mon travail. Naturellement enclin à m'attaquer d'abord aux problèmes techniques les plus complexes, j'ai appris au contact de l'équipe informatique à inverser ma démarche : aborder les tâches de manière progressive, du plus simple au plus difficile.</p>
+    </div>
+
+    <div class="carte">
+      <h3>Compétences techniques</h3>
+      <div class="dates">Administration réseau · Parc de 3 500 élèves et 1 500 ordinateurs</div>
+      <p>Travailler dans une structure aussi vaste que la Cité Scolaire m'a confronté à la réalité de la gestion d'un parc d'envergure. Chaque projet a enrichi mes compétences en administration réseau :</p>
+      <ul>
+        <li>Réseau dédié et sécurisé pour les 7 imprimantes 3D du lycée</li>
+        <li>Déploiement d'un système d'affichage dynamique avec les solutions Innes</li>
+        <li>Configuration de switchs Cisco Catalyst 2960</li>
+        <li>Suivi des demandes et des incidents avec GLPI</li>
+      </ul>
+      <div class="doc-liens">
+        <a onclick="voir('realisations','real-imp3d')" style="cursor:pointer">Preuves : imprimantes 3D →</a>
+        <a onclick="voir('realisations','real-diffuseurs')" style="cursor:pointer">Affichage dynamique</a>
+        <a href="configuration-switch-cisco-2960.pdf" target="_blank">Switch Cisco (PDF)</a>
+      </div>
+    </div>
+
+    <div class="carte">
+      <h3>Passion et projets personnels</h3>
+      <div class="dates">Robotique · Réseau · Raspberry Pi</div>
+      <p>Mes projets personnels sont un excellent moyen d'apprendre. Le réseau fermé de mon robot R2-D2 m'a permis de prouver à mes collègues, et à moi-même, que l'on peut allier une démarche manuelle et passionnée à des concepts réseau rigoureux : VPN maillé avec Tailscale, administration à distance en SSH sur Raspberry Pi.</p>
+      <div class="doc-liens">
+        <a onclick="voir('realisations','projets-perso')" style="cursor:pointer">Voir mes projets en photos et vidéo →</a>
+      </div>
+    </div>
+
+    <div class="carte">
+      <h3>Perspectives pour la deuxième année</h3>
+      <div class="dates">Objectifs · BTS 2027</div>
+      <p>Pour la seconde année, mon objectif est de consolider mes acquis dans les matières techniques et de redoubler d'efforts dans les matières générales. Je souhaite mener des projets de plus grande envergure, comme la mise en place d'une supervision de l'infrastructure (Prometheus et Grafana sur ma maquette).</p>
+    </div>
+
+    <div class="carte">
+      <h3>Mon projet professionnel</h3>
+      <div class="dates">Après le BTS</div>
+      <p>C'est avec une grande motivation que j'espère voir la Région des Pays de la Loire me renouveler sa confiance pour mener à bien ce projet de vie. Mon souhait le plus cher : continuer à travailler au sein de cette communauté informatique où je me sens bien, obtenir mon diplôme et m'insérer durablement dans les métiers du réseau.</p>
+    </div>
+
     <div class="note-h">
       <span></span>
       <div>
@@ -377,7 +430,7 @@
       <figcaption><strong>// baie réseau :</strong> brassage, switchs Cisco et liaisons fibre optique — découverte d'une infrastructure réelle en alternance.</figcaption>
     </figure>
 
-    <div class="carte">
+    <div class="carte" id="real-imp3d">
       <h3>Réseau dédié pour un parc de 7 imprimantes 3D</h3>
       <div class="dates">Alternance · Réseau · Wi-Fi</div>
 
@@ -446,7 +499,7 @@
 
     <h2>Réalisations</h2>
 
-    <div class="carte">
+    <div class="carte" id="real-diffuseurs">
       <h3>Installation des postes diffuseurs PowerPoint</h3>
       <div class="dates">Alternance · Systèmes</div>
       <p>Procédure d'installation de postes d'affichage : compte en ouverture de session automatique, renommage et intégration au domaine, installation de Playzilla et d'Innes Screen Composer, paramétrage des machines (adresses MAC et IP).</p>
@@ -520,7 +573,7 @@
       </div>
     </div>
 
-    <h2>Projets personnels</h2>
+    <h2 id="projets-perso">Projets personnels</h2>
 
     <div class="carte">
       <h3>Lab de virtualisation sous Proxmox VE</h3>
@@ -630,6 +683,26 @@
         <figure><a href="bdc-1/bdc-1-atelier.jpg" target="_blank"><img src="bdc-1/bdc-1-atelier.jpg" alt="Le robot BDC-1 dans l'atelier, à côté d'un R2-D2" loading="lazy" /></a><figcaption>BDC-1 à l'atelier</figcaption></figure>
         <figure><a href="bdc-1/bdc-1-electronique.jpg" target="_blank"><img src="bdc-1/bdc-1-electronique.jpg" alt="Câblage et électronique dans le torse du robot" loading="lazy" /></a><figcaption>Câblage et alimentation</figcaption></figure>
       </div>
+    </div>
+
+    <h2 id="veille">Veille informatique</h2>
+    <p>Je suis l'actualité technique par trois sources complémentaires : une source généraliste sur la sécurité et les outils, le fabricant d'une solution que j'ai déployée, et la Région, qui gère l'informatique des lycées.</p>
+
+    <a href="https://korben.info/categories/cybersecurite/" target="_blank" rel="noopener" class="lien-ext">
+      <span class="icone"></span>
+      <div><strong>Korben — korben.info</strong><span>Cybersécurité, failles, outils et logiciels libres : un blog français suivi au quotidien</span></div>
+      <span class="fl">→</span>
+    </a>
+
+    <a href="INNES_URL" target="_blank" rel="noopener" class="lien-ext">
+      <span class="icone"></span>
+      <div><strong>Innes — affichage dynamique</strong><span>Nouvelles versions de Playzilla et Screen Composer, que j'ai déployés au lycée (réalisation n°2)</span></div>
+      <span class="fl">→</span>
+    </a>
+
+    <div class="lien-ext">
+      <span class="icone"></span>
+      <div><strong>Région des Pays de la Loire</strong><span>Informations transmises aux équipes informatiques des lycées, souvent avant leur diffusion publique : nouveaux équipements, déploiements, consignes de sécurité</span></div>
     </div>
 
     <h2 id="dossier-bts">Dossier BTS SIO SISR</h2>
@@ -743,6 +816,10 @@
 </footer>
 
 <script>
+  function voir(page, id) {
+    aller(page);
+    setTimeout(function(){ var e=document.getElementById(id); if(e) e.scrollIntoView({behavior:'smooth'}); }, 450);
+  }
   function aller(id) {
     document.querySelectorAll('.page').forEach(function(p) {
       p.classList.remove('actif');
